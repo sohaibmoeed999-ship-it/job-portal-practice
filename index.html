@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerSprint | Premium Job Portal & Coding Prep</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="logo-text">CareerSprint</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active" data-view="dashboard">
+                    <a href="#dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="jobs">
+                    <a href="#jobs">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Job Portal</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="roadmap">
+                    <a href="#roadmap">
+                        <i class="fa-solid fa-route"></i>
+                        <span>DSA Roadmap</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="prep">
+                    <a href="#prep">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Study Hub</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-view="companies">
+                    <a href="#companies">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Company Prep</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Theme Switcher Container -->
+            <div class="theme-toggle-container">
+                <button class="theme-btn" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Sidebar Footer (Auth / Profile) -->
+            <div class="sidebar-footer" id="sidebar-footer">
+                <!-- Dynamically populated by app.js -->
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div class="welcome-msg">
+                    <h1 id="header-title">Welcome to CareerSprint</h1>
+                    <p id="header-subtitle">Your gateway to dream jobs and rigorous technical interview prep.</p>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-jobs-count">8</h3>
+                            <p>Open Positions</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon teal"><i class="fa-solid fa-route"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-roadmap-progress">0%</h3>
+                            <p>DSA Progress</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-file-invoice"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-notes-count">6</h3>
+                            <p>Past Papers & Notes</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon rose"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-details">
+                            <h3>5</h3>
+                            <p>Hiring Drives Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-sections-grid">
+                    <div class="glass-card">
+                        <div class="dash-heading">
+                            <span>Recommended Job Openings</span>
+                            <button class="btn btn-secondary btn-sm" onclick="navigateToView('jobs')">View All</button>
+                        </div>
+                        <div class="dash-list" id="dashboard-jobs-list">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="dash-heading">
+                            <span>DSA Roadmap Quick Action</span>
+                        </div>
+                        <div class="dash-list" id="dashboard-roadmap-quick">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Portal View -->
+            <section id="jobs-view" class="view-section">
+                <div class="glass-card search-filter-bar">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="job-search" class="search-input" placeholder="Search roles, skills, or companies...">
+                    </div>
+                    <select id="filter-type" class="filter-select">
+                        <option value="">Job Type: All</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                    <select id="filter-location" class="filter-select">
+                        <option value="">Location: All</option>
+                        <option value="New York">New York</option>
+                        <option value="San Francisco">San Francisco</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="London">London</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                </div>
+
+                <div class="jobs-grid" id="jobs-listings-container">
+                    <!-- Injected by JavaScript -->
+                </div>
+            </section>
+
+            <!-- DSA Roadmap View -->
+            <section id="roadmap-view" class="view-section">
+                <div class="roadmap-container">
+                    <div class="glass-card">
+                        <div class="dash-heading">Dedicated DSA Prep Path</div>
+                        <div class="roadmap-flow" id="roadmap-flow-container">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="glass-card roadmap-detail-pane" id="roadmap-detail-pane">
+                        <div class="text-center" style="padding: 3rem 0; color: var(--text-secondary); text-align: center;">
+                            <i class="fa-solid fa-route" style="font-size: 3rem; margin-bottom: 1rem; color: var(--color-primary);"></i>
+                            <h4>Select a DSA Roadmap node</h4>
+                            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Click on any topic card above to view guides, top questions, code templates, and notes.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Prep Hub View -->
+            <section id="prep-view" class="view-section">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="dsa-theory">DSA Notes & Cheat Sheets</button>
+                    <button class="tab-btn" data-tab="hr-prep">HR Interview Simulator</button>
+                    <button class="tab-btn" data-tab="past-papers">Past Papers & Material</button>
+                    <button class="tab-btn" data-tab="mock-tests">Mock Tests & Exams</button>
+                    <button class="tab-btn" data-tab="tutors">Best Tutors & Channels</button>
+                </div>
+
+                <!-- Tab: DSA Theory Materials -->
+                <div id="dsa-theory-tab" class="tab-content active">
+                    <div class="dsa-hub-grid" id="dsa-hub-grid">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tab: HR Prep -->
+                <div id="hr-prep-tab" class="tab-content">
+                    <div class="glass-card">
+                        <div class="dash-heading">
+                            <span>Interactive HR Interview Guide</span>
+                            <span class="tag primary">STAR Technique</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+                            Beating HR interviews is all about structuring answers. Use the <strong>STAR method (Situation, Task, Action, Result)</strong> shown in our guides below. Click any common HR question to inspect how to frame your answer perfectly.
+                        </p>
+                        <div class="hr-faq-list" id="hr-faq-list">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Past Papers -->
+                <div id="past-papers-tab" class="tab-content">
+                    <div class="glass-card search-filter-bar" style="margin-bottom: 1.5rem;">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="paper-search" class="search-input" placeholder="Search by college, subject or company exam papers...">
+                        </div>
+                    </div>
+                    <div class="resources-grid" id="past-papers-grid">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tab: Mock Tests & Exams -->
+                <div id="mock-tests-tab" class="tab-content">
+                    <div class="mock-exams-grid" id="mock-exams-grid">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tab: Best Tutors & Channels -->
+                <div id="tutors-tab" class="tab-content">
+                    <div class="glass-card">
+                        <div class="dash-heading">Best Industry Tutors & Recommended Learning Channels</div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+                            Stuck on a concept? Here are the highest-rated coding tutors and guides in the tech world. Follow their curated playlists to master algorithms, system design, and placement patterns.
+                        </p>
+                        <div class="tutor-grid" id="tutors-grid">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Prep View -->
+            <section id="companies-view" class="view-section">
+                <div class="glass-card">
+                    <div class="dash-heading">Company Specific Hiring Guides</div>
+                    <div class="company-tabs" id="company-tabs-container">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                    <div class="company-guide-layout" id="company-guide-details">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals System -->
+    <!-- Job Details & Apply Modal -->
+    <div class="modal-overlay" id="job-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modal-job-title">Job Details</h3>
+                <button class="modal-close" onclick="closeJobModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-job-body">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login & Signup) -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="auth-modal-title">Sign In</h3>
+                <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                    <input type="hidden" id="auth-action-type" value="login">
+                    
+                    <div class="form-group" id="auth-username-group" style="display: none;">
+                        <label for="auth-username">Username *</label>
+                        <input type="text" id="auth-username" class="form-input" placeholder="e.g. John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="auth-email">Email Address *</label>
+                        <input type="email" id="auth-email" class="form-input" required placeholder="e.g. john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="auth-password">Password *</label>
+                        <input type="password" id="auth-password" class="form-input" required placeholder="••••••••">
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <a href="#" id="auth-toggle-link" onclick="toggleAuthAction(event)" style="font-size: 0.85rem; color: var(--color-secondary); text-decoration: none;">Don't have an account? Sign Up</a>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="auth-submit-btn">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mock Test Solver Workspace Modal -->
+    <div class="modal-overlay" id="exam-modal">
+        <div class="modal-container large">
+            <div class="modal-header">
+                <h3 id="exam-modal-title">Mock Coding Assessment</h3>
+                <button class="modal-close" onclick="closeExamModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="exam-modal-body">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
